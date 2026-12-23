@@ -35,7 +35,7 @@ router.put('/resume', async (req: AuthedRequest, res) => {
   const user = await User.findByIdAndUpdate(
     userId,
     { resumeText: body.resumeText, resumeSkills },
-    { new: true },
+    { returnDocument: 'after' },
   );
   if (!user) throw new HttpError(404, 'User not found');
 
