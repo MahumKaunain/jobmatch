@@ -26,7 +26,7 @@ jobs:
           --health-retries 10
 
     env:
-      MONGO_TEST_URI: mongodb://localhost:27017
+      MONGO_TEST_URI: mongodb://127.0.0.1:27017
       # The tests use the database above, so skip downloading the in-memory one.
       MONGOMS_DISABLE_POSTINSTALL: '1'
 
