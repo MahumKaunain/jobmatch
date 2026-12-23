@@ -1,3 +1,4 @@
+import os from 'os';
 import mongoose from 'mongoose';
 import type { MongoMemoryServer } from 'mongodb-memory-server';
 
@@ -18,7 +19,10 @@ export function useTestDb() {
     }
     // A separate database per test run, so runs never see each other's data.
     const dbName = `jobmatch_test_${process.pid}_${Date.now()}`;
-    await mongoose.connect(uri, { dbName });
+    // The MongoDB driver loads Node's `os` module with a dynamic import(), which Jest's sandbox
+    // doesn't support. Without it the handshake is sent empty and MongoDB rejects the connection
+    // ("Missing required sub-document 'driver'"), so pass `os` in directly. Tests only.
+    await mongoose.connect(uri, { dbName, runtimeAdapters: { os } });
     await mongoose.connection.syncIndexes();
   }, 120000);
 
