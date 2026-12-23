@@ -4,7 +4,7 @@
 extracts the required skills with an LLM, scores your resume against them out of 100, lists the skills you're missing,
 and tracks every application through your pipeline. A background connector also pulls fresh remote jobs from a public API.
 
-![CI](https://github.com/YOUR_GITHUB_USERNAME/jobmatch/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/MahumKaunain/jobmatch/actions/workflows/ci.yml/badge.svg)
 
 **Live demo:** _add your link here_
 
