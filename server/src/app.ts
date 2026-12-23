@@ -15,7 +15,9 @@ import { errorHandler, notFound } from './middleware/errors';
 /** Builds the Express app without starting it, so tests can use it with Supertest. */
 export function createApp() {
   const app = express();
-
+  // Behind a hosting proxy (Render, Vercel, nginx), trust its X-Forwarded-For header so the
+  // rate limiter sees each visitor's real IP instead of the proxy's.
+  app.set('trust proxy', 1);
   app.use(helmet());
   app.use(cors({ origin: config.clientOrigin }));
   app.use(express.json({ limit: '200kb' }));
